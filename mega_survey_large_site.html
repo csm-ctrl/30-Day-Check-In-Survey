@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGA Service Feedback Survey - Large Site</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1d4d5e 0%, #2a6b7f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #1d4d5e 0%, #2a6b7f 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .form-header h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .site-type-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1d4d5e 0%, #2a6b7f 100%);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .question-section {
+            margin-bottom: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.2s;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1d4d5e;
+            box-shadow: 0 0 0 3px rgba(29, 77, 94, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            flex-direction: row;
+            margin-top: 20px;
+        }
+
+        .scale-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .scale-buttons button {
+            padding: 10px 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            color: #333;
+        }
+
+        .scale-buttons button:hover:not(:disabled) {
+            border-color: #1d4d5e;
+            background: #f8f9fa;
+        }
+
+        .scale-buttons button.active {
+            background: linear-gradient(135deg, #1d4d5e 0%, #2a6b7f 100%);
+            color: white;
+            border-color: #1d4d5e;
+        }
+
+        .scale-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .nav-buttons button {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            color: #333;
+        }
+
+        .nav-buttons button:hover:not(:disabled) {
+            border-color: #1d4d5e;
+            background: #f8f9fa;
+        }
+
+        .nav-buttons button.primary {
+            background: linear-gradient(135deg, #1d4d5e 0%, #2a6b7f 100%);
+            color: white;
+            border-color: #1d4d5e;
+        }
+
+        .nav-buttons button.primary:hover {
+            opacity: 0.9;
+        }
+
+        .nav-buttons button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px 30px;
+            color: #27ae60;
+        }
+
+        .success-message i {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .success-message h2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #27ae60;
+        }
+
+        .success-message p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .form-content {
+                padding: 30px 20px;
+            }
+
+            .form-header {
+                padding: 30px 20px;
+            }
+
+            .scale-buttons {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <div class="site-type-badge">Multiple Locations</div>
+            <div class="logo-container">
+                <div class="logo">★★★★★</div>
+                <div class="logo-text">MEGA</div>
+            </div>
+            <h1>Service Feedback Survey</h1>
+            <p>Thank you for your partnership. Your feedback helps us maintain consistent quality.</p>
+        </div>
+
+        <div class="form-content">
+            <form id="surveyForm" onsubmit="submitForm(event)">
+                <div class="progress-container">
+                    <div class="progress-stats">
+                        <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+                        <span id="progressPercent">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div id="formBody"></div>
+
+                <div class="nav-buttons">
+                    <button type="button" id="prevBtn" onclick="previousQuestion()" class="hidden">Back</button>
+                    <button type="button" id="nextBtn" onclick="nextQuestion()" class="hidden">Next</button>
+                    <button type="submit" id="submitBtn" class="primary hidden">Submit</button>
+                </div>
+            </form>
+
+            <div id="successMessage" class="success-message hidden">
+                <i class="fas fa-check-circle"></i>
+                <h2>Thank you!</h2>
+                <p>Your feedback has been submitted successfully. We've received your response and will use it to improve our service.</p>
+                <button type="button" onclick="location.reload()" style="padding: 10px 20px; border: 1px solid #27ae60; border-radius: 8px; background: transparent; color: #27ae60; cursor: pointer; font-weight: 500;">Submit another response</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { id: 'accountName', label: 'Account name', type: 'text', required: true },
+            { id: 'reviewerName', label: 'Reviewer name', type: 'text', required: true },
+            { id: 'cleaningConsistent', label: 'Cleaning quality is consistent across all our locations', type: 'scale' },
+            { id: 'scheduledOnTime', label: 'All locations are serviced on schedule', type: 'scale' },
+            { id: 'accountManagerLarge', label: 'Our account manager is responsive to our concerns', type: 'scale' },
+            { id: 'issuesAddressed', label: 'Issues are addressed promptly when reported', type: 'scale' },
+            { id: 'satisfiedLarge', label: 'Overall, I\'m satisfied with the service quality', type: 'scale' },
+            { id: 'locationFeedback', label: 'Location/Site feedback - Add any locations with issues, concerns, or compliments', type: 'multiLocation' },
+            { id: 'whatWorking', label: 'What is working well across all locations?', type: 'textarea' }
+        ];
+
+        let currentStep = 0;
+        let formData = {};
+
+        function renderQuestion() {
+            const question = questions[currentStep];
+            let html = `
+                <div class="question-section">
+                    <label>
+                        ${question.label}
+                        ${question.required ? '<span class="required">*</span>' : ''}
+                    </label>
+            `;
+
+            if (question.type === 'text') {
+                html += `<input type="text" id="${question.id}" placeholder="Your answer..." value="${formData[question.id] || ''}" onkeypress="handleKeyPress(event)">`;
+            } else if (question.type === 'textarea') {
+                html += `<textarea id="${question.id}" placeholder="Your answer...">${formData[question.id] || ''}</textarea>`;
+            } else if (question.type === 'scale') {
+                html += `
+                    <div class="scale-buttons">
+                        ${[1,2,3,4,5].map(num => `
+                            <button type="button" class="scale-btn ${formData[question.id] === String(num) ? 'active' : ''}" onclick="selectOption('${question.id}', '${num}')">${num}</button>
+                        `).join('')}
+                    </div>
+                    <div class="scale-label">
+                        <span>Strongly disagree</span>
+                        <span>Strongly agree</span>
+                    </div>
+                `;
+            } else if (question.type === 'multiLocation') {
+                // Initialize locations array if not exists
+                if (!formData[question.id]) {
+                    formData[question.id] = [{ location: '', feedback: '' }];
+                }
+                
+                html += `
+                    <div id="locationsContainer" style="display: flex; flex-direction: column; gap: 16px;">
+                        ${formData[question.id].map((loc, index) => `
+                            <div style="border: 1px solid #ddd; padding: 16px; border-radius: 8px; position: relative;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                    <span style="font-weight: 500; color: #666; font-size: 14px;">Location ${index + 1}</span>
+                                    ${formData[question.id].length > 1 ? `
+                                        <button type="button" style="background: transparent; border: none; color: #e74c3c; cursor: pointer; font-size: 18px; padding: 0;" onclick="removeLocation(${index})" title="Remove location">×</button>
+                                    ` : ''}
+                                </div>
+                                <input type="text" id="location_${index}" placeholder="Location/Site name (e.g., Downtown Store, Warehouse)" value="${loc.location || ''}" style="margin-bottom: 12px; width: 100%;" onkeypress="handleKeyPressForInput(event)">
+                                <textarea id="feedback_${index}" placeholder="Issues, concerns, or compliments..." style="width: 100%; min-height: 80px; font-family: inherit; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px;">${loc.feedback || ''}</textarea>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button type="button" onclick="addLocation('${question.id}')" style="margin-top: 16px; padding: 10px 16px; border: 1px solid #1d4d5e; border-radius: 8px; background: transparent; color: #1d4d5e; cursor: pointer; font-weight: 500; width: 100%;">+ Add another location</button>
+                `;
+            }
+
+            html += '</div>';
+
+            document.getElementById('formBody').innerHTML = html;
+            document.getElementById('currentQuestion').textContent = currentStep + 1;
+            document.getElementById('totalQuestions').textContent = questions.length;
+            document.getElementById('progressPercent').textContent = Math.round(((currentStep + 1) / questions.length) * 100) + '%';
+            document.getElementById('progressFill').style.width = ((currentStep + 1) / questions.length) * 100 + '%';
+
+            document.getElementById('prevBtn').classList.toggle('hidden', currentStep === 0);
+            document.getElementById('nextBtn').classList.toggle('hidden', currentStep === questions.length - 1);
+            document.getElementById('submitBtn').classList.toggle('hidden', currentStep !== questions.length - 1);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                if (currentStep === questions.length - 1) {
+                    submitForm(new Event('submit'));
+                } else {
+                    nextQuestion();
+                }
+            }
+        }
+
+        function handleKeyPressForInput(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                // For location inputs, don't submit, just move focus
+            }
+        }
+
+        function selectOption(id, value) {
+            formData[id] = value;
+            renderQuestion();
+        }
+
+        function addLocation(questionId) {
+            if (!formData[questionId]) {
+                formData[questionId] = [];
+            }
+            formData[questionId].push({ location: '', feedback: '' });
+            renderQuestion();
+        }
+
+        function removeLocation(index) {
+            const question = questions[currentStep];
+            if (formData[question.id] && formData[question.id].length > 1) {
+                formData[question.id].splice(index, 1);
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const question = questions[currentStep];
+            const value = document.getElementById(question.id)?.value;
+            
+            if (question.required && !value && question.type !== 'multiLocation') {
+                alert('Please fill in this field');
+                return;
+            }
+            
+            if (question.type === 'text' || question.type === 'textarea') {
+                formData[question.id] = value;
+            } else if (question.type === 'multiLocation') {
+                // Capture all location data
+                const locations = [];
+                let index = 0;
+                while (document.getElementById(`location_${index}`) !== null) {
+                    const location = document.getElementById(`location_${index}`).value;
+                    const feedback = document.getElementById(`feedback_${index}`).value;
+                    if (location || feedback) {
+                        locations.push({ location, feedback });
+                    }
+                    index++;
+                }
+                formData[question.id] = locations;
+            }
+
+            if (currentStep < questions.length - 1) {
+                currentStep++;
+                renderQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            const question = questions[currentStep];
+            
+            if (question.type === 'text' || question.type === 'textarea') {
+                formData[question.id] = document.getElementById(question.id).value;
+            } else if (question.type === 'multiLocation') {
+                // Capture all location data
+                const locations = [];
+                let index = 0;
+                while (document.getElementById(`location_${index}`) !== null) {
+                    const location = document.getElementById(`location_${index}`).value;
+                    const feedback = document.getElementById(`feedback_${index}`).value;
+                    if (location || feedback) {
+                        locations.push({ location, feedback });
+                    }
+                    index++;
+                }
+                formData[question.id] = locations;
+            }
+
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuestion();
+            }
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const question = questions[currentStep];
+            
+            if (question.type === 'text' || question.type === 'textarea') {
+                formData[question.id] = document.getElementById(question.id).value;
+            } else if (question.type === 'multiLocation') {
+                // Capture all location data
+                const locations = [];
+                let index = 0;
+                while (document.getElementById(`location_${index}`) !== null) {
+                    const location = document.getElementById(`location_${index}`).value;
+                    const feedback = document.getElementById(`feedback_${index}`).value;
+                    if (location || feedback) {
+                        locations.push({ location, feedback });
+                    }
+                    index++;
+                }
+                formData[question.id] = locations;
+            }
+
+            const formDataObj = new FormData();
+            
+            // Add all form data, with special handling for multiLocation
+            Object.keys(formData).forEach(key => {
+                if (Array.isArray(formData[key]) && formData[key].length > 0 && typeof formData[key][0] === 'object') {
+                    // Multi-location data - format nicely
+                    const locationText = formData[key].map((loc, i) => 
+                        `Location ${i + 1}: ${loc.location}\nFeedback: ${loc.feedback}`
+                    ).join('\n\n');
+                    formDataObj.append(key, locationText);
+                } else {
+                    formDataObj.append(key, formData[key]);
+                }
+            });
+            
+            formDataObj.append('surveyType', 'Large Site - Multiple Locations');
+            formDataObj.append('_captcha', 'false');
+
+            fetch('https://formsubmit.co/csm@megasvs.com', {
+                method: 'POST',
+                body: formDataObj
+            }).then(response => {
+                if (response.ok) {
+                    document.getElementById('surveyForm').classList.add('hidden');
+                    document.getElementById('successMessage').classList.remove('hidden');
+                } else {
+                    alert('Error submitting form. Please try again.');
+                }
+            }).catch(error => {
+                alert('Error: ' + error.message);
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>
